@@ -1,0 +1,140 @@
+
+## Q1
+     n
+316981
+
+## Q2
+     city    net_gmv
+Bengaluru 32123772.0
+   Mumbai 29164027.0
+ Gurugram 17017373.0
+Hyderabad 16815853.0
+
+## Q3
+ night_pct
+     16.89
+
+## Q4
+ night    aov
+ False 575.30
+  True 475.08
+
+## Q5
+ night  ontime
+ False   66.58
+  True   80.31
+
+## Q6
+ night  cm_per_order
+ False         97.17
+  True        -21.52
+
+## Q7
+     city     cm
+Hyderabad -52.14
+ Gurugram -50.65
+   Mumbai  -9.41
+Bengaluru  -1.77
+
+## Q8
+ repeat_pct
+      85.72
+
+## Q9
+ night  refund_pct
+ False       1.810
+  True       2.719
+
+## Q10
+ removed
+    3702
+
+## Q11
+     n
+102224
+
+## Q12
+            g  users  orders  per_user  lift_pct
+      control  20902   13589    0.6501      0.00
+free_delivery  21098   15754    0.7467     14.85
+
+## QA counts
+   raw  dedup  test  cancelled  refunds  orphan  city_fixed
+340249 336547   900       8661    10005       0      102359
+
+## store check
+ night_enabled  n
+          True 16
+         False 12
+
+## span
+            min(ts)             max(ts)  storeweeks
+2026-08-03 06:00:31 2026-11-22 23:59:33         128
+
+## band x city
+   band      city     n    cm  cm_after_refund
+a 00-04 Bengaluru 10070  -1.8            -15.1
+a 00-04  Gurugram  5239 -50.7            -63.5
+a 00-04 Hyderabad  5061 -52.1            -63.6
+a 00-04    Mumbai  8973  -9.4            -22.7
+b 04-10 Bengaluru  4866  98.0             87.0
+b 04-10  Gurugram  2571  97.8             85.3
+b 04-10 Hyderabad  2635  97.4             87.6
+b 04-10    Mumbai  4457  97.4             86.5
+c 10-16 Bengaluru 15604  98.9             88.4
+c 10-16  Gurugram  8321  98.8             87.9
+c 10-16 Hyderabad  8323  97.5             86.6
+c 10-16    Mumbai 14272  98.3             87.5
+d 16-20 Bengaluru 14848  97.0             86.2
+d 16-20  Gurugram  7915  98.3             88.6
+d 16-20 Hyderabad  7749  97.9             88.0
+d 16-20    Mumbai 13445  97.3             87.4
+e 20-24 Bengaluru 13361  94.4             84.4
+e 20-24  Gurugram  6963  95.4             85.7
+e 20-24 Hyderabad  6874  95.7             86.1
+e 20-24    Mumbai 12179  95.5             84.7
+
+## night build
+ night        gmv      disc       fee      goods     rider     store         cm  before_store  after_refund         total      n
+ False 575.300771 11.726497 15.000000 123.986340 34.812062  0.000000  97.174278     97.174278     86.759044  1.403031e+07 144383
+  True 475.075972 10.840028 11.577719 102.131908 58.000000 70.231401 -21.521775     48.709627    -34.437914 -6.315134e+05  29343
+
+SRM p 0.341349404644516 city p 0.4924894781041237
+    metric        free     control       diff         lo         hi   lift_pct            p
+    tenure  253.617168  256.568797  -2.951630  -5.161380  -0.741880  -1.150424 8.847050e-03
+pre_orders    3.407574    3.414123  -0.006549  -0.064828   0.051731  -0.191817 8.256814e-01
+   pre_gmv 1961.779445 1972.910632 -11.131187 -46.187910  23.925536  -0.564201 5.337231e-01
+      conv    0.215281    0.211750   0.003531  -0.004307   0.011369   1.667531 3.772780e-01
+   night_n    0.746706    0.650129   0.096577   0.066960   0.126193  14.854998 1.660975e-10
+       aov  473.893005  474.338026  -0.445021  -6.447274   5.557232  -0.093819 8.844623e-01
+  night_cm   18.216540   31.860861 -13.644321 -15.383782 -11.904860 -42.824708 3.446735e-53
+     day_n    3.453929    3.421299   0.032630  -0.025977   0.091237   0.953728 2.751700e-01
+    all_cm  318.891733  327.664411  -8.772677 -15.016504  -2.528851  -2.677336 5.892738e-03
+
+## weekly lift
+ wk     free      ctl      lift
+  9 0.108399 0.079370 36.573467
+ 10 0.100341 0.078892 27.188181
+ 11 0.095364 0.085111 12.046574
+ 12 0.090435 0.079035 14.423409
+ 13 0.088302 0.080136 10.190613
+ 14 0.091667 0.081475 12.509288
+ 15 0.087970 0.081858  7.466850
+ 16 0.084226 0.084250 -0.028864
+
+## fees
+          grp  night  launched  delivery_fee     n
+      control  False     False          15.0 71362
+      control  False      True          15.0 71512
+      control   True      True          25.0 13589
+free_delivery  False     False          15.0 71893
+free_delivery  False      True          15.0 72871
+free_delivery   True      True           0.0 15754
+
+weekly day orders pre vs post
+             pre_orders     day_n
+user                            
+night user    0.431743  0.429890
+other         0.424891  0.429663
+backtest MAPE 2.9992798190317616
+weekly forecast 3569.0 last week 3538
